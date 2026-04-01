@@ -1,0 +1,11 @@
+# TODO: Import types where needed
+# https://openapi-ts.dev/introduction
+apis:
+  confluence-1:
+    root: https://developer.atlassian.com/cloud/confluence/swagger.v3.json
+    x-openapi-ts:
+      output: ./src/confluence-1/types.ts
+  confluence-2:
+    root: https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json
+    x-openapi-ts:
+      output: ./src/confluence-2/types.ts
