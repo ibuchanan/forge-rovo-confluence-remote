@@ -1,0 +1,3 @@
+[submodule "packages/forge-ahead"]
+	path = packages/forge-ahead
+	url = https://github.com/ibuchanan/forge-ahead.git
