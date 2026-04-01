@@ -1,0 +1,14 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    globals: true,
+    // jsdom provides window/document for @forge/bridge which calls window at import time
+    environment: "jsdom",
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "json", "html"],
+    },
+    include: ["**/*.{test,spec}.?(c|m)[jt]s?(x)"],
+  },
+});

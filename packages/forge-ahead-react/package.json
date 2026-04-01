@@ -1,0 +1,52 @@
+{
+  "name": "forge-ahead-react",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Forge UI Kit (React) components for forge-ahead utilities.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./config": "./dist/config/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.mts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "check": "npm run test && npm run lint && npm run format:check && npm run typecheck",
+    "clean": "rm -rf ./dist",
+    "dev": "tsdown --watch",
+    "format": "biome format --write",
+    "format:check": "biome format",
+    "lint": "npm run lint:check",
+    "lint:check": "biome lint",
+    "lint:fix": "biome lint --write",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build && npm test",
+    "test": "vitest run",
+    "test:watch": "vitest watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@forge/react": ">=11",
+    "forge-ahead": "*",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.10",
+    "@types/node": "24",
+    "@types/react": "^18.2.0",
+    "@vitest/coverage-v8": "^4.1.2",
+    "jsdom": "^29.0.1",
+    "tsdown": "^0.21",
+    "typescript": "5",
+    "vitest": "^4.0"
+  },
+  "peerDependencies": {
+    "@forge/react": ">=11",
+    "react": ">=18"
+  }
+}

@@ -28,9 +28,18 @@ modules:
             The text string to search in Partner Portal.
           required: true
           type: string
+  confluence:globalSettings:
+    - key: partner-portal-config
+      title: Partner Portal
+      render: native
+      resource: config-ui
+      resolver:
+        function: configResolver
   function:
     - key: searchPartnerPortal
       handler: index.confluenceCqlSearch
+    - key: configResolver
+      handler: config/resolver.configHandler
 permissions:
   scopes:
     - search:confluence
@@ -39,6 +48,9 @@ permissions:
     fetch:
       backend:
         - address: https://api.atlassian.com
+        - address: https://*.atlassian.net
 resources:
   - key: agent-prompts
     path: prompts
+  - key: config-ui
+    path: src/frontend

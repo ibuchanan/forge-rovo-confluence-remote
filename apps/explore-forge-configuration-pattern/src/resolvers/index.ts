@@ -1,10 +1,15 @@
 import Resolver from "@forge/resolver";
 import {
-  getConfigurationWithSource,
-  getConfigSchema,
-  setConfiguration,
-} from "./config";
+  createForgeKvsStore,
+  getAllConfigValuesWithSource,
+  getSchemaMetadata,
+  setConfigValues,
+} from "forge-ahead/config";
 import { exampleAppConfig } from "../config/example-schema";
+
+// A single shared store instance for this resolver module.
+// createForgeKvsStore() is cheap to call but we create it once for clarity.
+const store = createForgeKvsStore();
 
 const resolver = new Resolver();
 
@@ -15,16 +20,20 @@ resolver.define("getText", (req) => {
 
 // Configuration resolvers
 resolver.define("getSchema", () => {
-  return getConfigSchema(exampleAppConfig);
+  // Returns SchemaFieldMetadata[] — matches what ConfigurationPage expects
+  return getSchemaMetadata(exampleAppConfig);
 });
 
 resolver.define("getConfiguration", async () => {
-  return getConfigurationWithSource(exampleAppConfig);
+  // Returns Record<string, ConfigValueWithSource> — matches ConfigurationPage
+  return getAllConfigValuesWithSource(exampleAppConfig, store);
 });
 
 resolver.define("setConfiguration", async (req) => {
-  const { values } = req.payload;
-  return setConfiguration(exampleAppConfig, values);
+  const { values } = req.payload as { values: Record<string, string> };
+  await setConfigValues(exampleAppConfig, values, store);
+  // Return updated values so the frontend can refresh source badges
+  return getAllConfigValuesWithSource(exampleAppConfig, store);
 });
 
 export const handler = resolver.getDefinitions();

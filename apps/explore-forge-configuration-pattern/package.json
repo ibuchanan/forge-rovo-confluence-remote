@@ -20,6 +20,8 @@
     "@forge/kvs": "^1.4.0",
     "@forge/react": "11.13.0",
     "@forge/resolver": "1.7.1",
+    "forge-ahead": "*",
+    "forge-ahead-react": "*",
     "react": "^18.2.0"
   },
   "devDependencies": {

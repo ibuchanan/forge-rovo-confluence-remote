@@ -20,7 +20,13 @@
   },
   "dependencies": {
     "@forge/api": "^7.1",
-    "neverthrow": "^8.2"
+    "@forge/kvs": "^1.4.0",
+    "@forge/react": "11.13.0",
+    "@forge/resolver": "1.7.1",
+    "forge-ahead": "*",
+    "forge-ahead-react": "*",
+    "neverthrow": "^8.2",
+    "react": "^18.2.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4",
