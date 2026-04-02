@@ -6,9 +6,9 @@ import {
   StandardError,
 } from "forge-ahead/errors";
 import { err } from "neverthrow";
-import type { SearchPartnerPortalPayload } from "./actionpayload";
+import type { SearchConfluenceRemotePayload } from "./actionpayload";
 import type { SearchPageResponse } from "./apis";
-import { partnerPortalConfig } from "./config/schema";
+import { confluenceRemoteConfig } from "./config/schema";
 
 // Shared KVS store for reading configuration at invocation time.
 // Resolution priority: KVS (UI-saved) → env var → undefined
@@ -51,7 +51,7 @@ async function resolveCloudId(
     tenantInfoUrl = `${parsed.origin}/_edge/tenant_info`;
   } catch {
     return StandardError.getOrDefault(400).error(
-      `Invalid Partner Portal URL: "${siteUrl}". Please enter a valid URL such as https://mycompany.atlassian.net/wiki`,
+      `Invalid remote Confluence URL: "${siteUrl}". Please enter a valid URL such as https://mycompany.atlassian.net/wiki`,
     );
   }
 
@@ -90,7 +90,7 @@ async function resolveCloudId(
 /**
  * Constructs the Confluence CQL Search API URL with proper encoding.
  *
- * Reads partnerPortalUrl (the Confluence site URL) from KVS / env var,
+ * Reads confluenceRemoteUrl (the Confluence site URL) from KVS / env var,
  * then resolves the cloud ID via /_edge/tenant_info, and builds the
  * api.atlassian.com search endpoint URL.
  *
@@ -101,14 +101,14 @@ async function buildConfluenceCqlSearchUrl(
   cqlQuery: string,
 ): Promise<Result<string, ProblemDetails>> {
   const siteUrl = await getConfigValue(
-    partnerPortalConfig,
-    "partnerPortalUrl",
+    confluenceRemoteConfig,
+    "confluenceRemoteUrl",
     store,
   );
 
   if (!siteUrl) {
     return StandardError.getOrDefault(500).error(
-      "Partner Portal URL is not configured. Set it via the Confluence global settings page or the FORGE_PARTNER_PORTAL_URL environment variable.",
+      "Remote Confluence URL is not configured. Set it via the Confluence global settings page or the FORGE_CONFLUENCE_REMOTE_URL environment variable.",
     );
   }
 
@@ -137,7 +137,11 @@ async function buildConfluenceCqlSearchUrl(
  * @returns A Result containing the Authorization header value, or an error if not configured
  */
 async function getBearerAuthHeader(): Promise<Result<string, ProblemDetails>> {
-  const apiToken = await getConfigValue(partnerPortalConfig, "apiToken", store);
+  const apiToken = await getConfigValue(
+    confluenceRemoteConfig,
+    "apiToken",
+    store,
+  );
 
   if (!apiToken) {
     return StandardError.getOrDefault(500).error(
@@ -168,7 +172,7 @@ type ConfluenceCqlSearchResult = Promise<
  * @returns A Result promise that resolves to either a success or error response
  */
 export async function confluenceCqlSearch(
-  payload: SearchPartnerPortalPayload,
+  payload: SearchConfluenceRemotePayload,
 ): ConfluenceCqlSearchResult {
   // Extract the search text from the payload and use it as a CQL query
   const cqlQuery = `text ~ "${payload.searchText}"`;

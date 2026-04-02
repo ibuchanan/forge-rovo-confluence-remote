@@ -1,5 +1,5 @@
 /**
- * Forge resolver definitions for the Partner Portal configuration UI.
+ * Forge resolver definitions for the remote Confluence configuration UI.
  *
  * Wires the forge-ahead/config functions into @forge/resolver so the
  * ConfigurationPage frontend component can get/set configuration values.
@@ -14,24 +14,24 @@ import {
   getSchemaMetadata,
   setConfigValues,
 } from "forge-ahead/config";
-import { partnerPortalConfig } from "./schema";
+import { confluenceRemoteConfig } from "./schema";
 
 const store = createForgeKvsStore();
 
 const resolver = new Resolver();
 
 resolver.define("getSchema", () => {
-  return getSchemaMetadata(partnerPortalConfig);
+  return getSchemaMetadata(confluenceRemoteConfig);
 });
 
 resolver.define("getConfiguration", async () => {
-  return getAllConfigValuesWithSource(partnerPortalConfig, store);
+  return getAllConfigValuesWithSource(confluenceRemoteConfig, store);
 });
 
 resolver.define("setConfiguration", async (req) => {
   const { values } = req.payload as { values: Record<string, string> };
-  await setConfigValues(partnerPortalConfig, values, store);
-  return getAllConfigValuesWithSource(partnerPortalConfig, store);
+  await setConfigValues(confluenceRemoteConfig, values, store);
+  return getAllConfigValuesWithSource(confluenceRemoteConfig, store);
 });
 
 export const configHandler = resolver.getDefinitions();

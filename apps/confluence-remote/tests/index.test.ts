@@ -1,6 +1,6 @@
 import { err, ok } from "neverthrow";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { SearchPartnerPortalPayload } from "../src/actionpayload";
+import type { SearchConfluenceRemotePayload } from "../src/actionpayload";
 
 // ---------------------------------------------------------------------------
 // Mock forge-ahead/config so that @forge/kvs (which requires the Forge
@@ -62,7 +62,7 @@ describe("confluenceCqlSearch", () => {
     // KVS always returns undefined in tests → resolver falls back to env vars
     mockKvs.get.mockResolvedValue(undefined);
     // Set env vars using the new FORGE_ convention (forge-ahead/config convention)
-    process.env.FORGE_PARTNER_PORTAL_URL =
+    process.env.FORGE_CONFLUENCE_REMOTE_URL =
       "https://mycompany.atlassian.net/wiki";
     process.env.FORGE_API_TOKEN = "test-bearer-token-123";
     // Remove old env vars so they don't interfere
@@ -172,7 +172,7 @@ describe("confluenceCqlSearch", () => {
     const mockResponse = createMockSuccessResponse(searchData);
     mockFetchSequence(createMockTenantInfoResponse(), mockResponse);
 
-    const payload: SearchPartnerPortalPayload = {
+    const payload: SearchConfluenceRemotePayload = {
       searchText: "test",
       context: { cloudId: "test-cloud" } as never,
     };
@@ -209,7 +209,7 @@ describe("confluenceCqlSearch", () => {
     const mockResponse = createMockSuccessResponse(searchData);
     mockFetchSequence(createMockTenantInfoResponse(), mockResponse);
 
-    const payload: SearchPartnerPortalPayload = {
+    const payload: SearchConfluenceRemotePayload = {
       searchText: "nonexistent",
       context: { cloudId: "test-cloud" } as never,
     };
@@ -233,7 +233,7 @@ describe("confluenceCqlSearch", () => {
     );
     mockFetchSequence(createMockTenantInfoResponse(), mockResponse);
 
-    const payload: SearchPartnerPortalPayload = {
+    const payload: SearchConfluenceRemotePayload = {
       searchText: "invalid cql syntax",
       context: { cloudId: "test-cloud" } as never,
     };
@@ -252,7 +252,7 @@ describe("confluenceCqlSearch", () => {
     // Network error on the tenant_info call
     vi.mocked(global.fetch).mockRejectedValue(new Error("Network timeout"));
 
-    const payload: SearchPartnerPortalPayload = {
+    const payload: SearchConfluenceRemotePayload = {
       searchText: "test",
       context: { cloudId: "test-cloud" } as never,
     };
@@ -270,7 +270,7 @@ describe("confluenceCqlSearch", () => {
     // Non-Error thrown on the tenant_info call
     vi.mocked(global.fetch).mockRejectedValue("Unknown error string");
 
-    const payload: SearchPartnerPortalPayload = {
+    const payload: SearchConfluenceRemotePayload = {
       searchText: "test",
       context: { cloudId: "test-cloud" } as never,
     };
@@ -303,7 +303,7 @@ describe("confluenceCqlSearch", () => {
 
     mockFetchSequence(createMockTenantInfoResponse(), mockResponse);
 
-    const payload: SearchPartnerPortalPayload = {
+    const payload: SearchConfluenceRemotePayload = {
       searchText: "auth",
       context: { cloudId: "test-cloud", customField: "customValue" } as never,
     };
@@ -329,12 +329,12 @@ describe("confluenceCqlSearch", () => {
     });
   });
 
-  it("should return error when Partner Portal URL is not configured", async () => {
+  it("should return error when remote Confluence URL is not configured", async () => {
     const consoleErrorSpy = vi.spyOn(console, "error");
     // Remove the URL env var — no KVS value either (mockKvs.get returns undefined)
-    delete process.env.FORGE_PARTNER_PORTAL_URL;
+    delete process.env.FORGE_CONFLUENCE_REMOTE_URL;
 
-    const payload: SearchPartnerPortalPayload = {
+    const payload: SearchConfluenceRemotePayload = {
       searchText: "test",
       context: { cloudId: "test-cloud" } as never,
     };
@@ -345,7 +345,7 @@ describe("confluenceCqlSearch", () => {
     if (result.isErr()) {
       expect(result.error.status).toBe(500);
       expect(result.error.detail).toContain(
-        "Partner Portal URL is not configured",
+        "Remote Confluence URL is not configured",
       );
     }
 
@@ -365,7 +365,7 @@ describe("confluenceCqlSearch", () => {
       createMockTenantInfoResponse() as never,
     );
 
-    const payload: SearchPartnerPortalPayload = {
+    const payload: SearchConfluenceRemotePayload = {
       searchText: "test",
       context: { cloudId: "test-cloud" } as never,
     };

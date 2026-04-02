@@ -1,5 +1,5 @@
 /**
- * Frontend entrypoint for the Partner Portal configuration page.
+ * Frontend entrypoint for the remote Confluence configuration page.
  *
  * Renders the schema-driven ConfigurationPage from forge-ahead-react,
  * wired to the config resolvers via @forge/bridge invoke().
@@ -31,8 +31,8 @@ const App = () => (
     getConfig={getConfig}
     setConfig={setConfig}
     labels={{
-      title: "Partner Portal Configuration",
-      saveSuccess: "✅ Partner Portal configuration saved!",
+      title: "Remote Confluence Configuration",
+      saveSuccess: "✅ Remote Confluence configuration saved!",
     }}
   />
 );

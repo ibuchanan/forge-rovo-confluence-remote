@@ -2,7 +2,7 @@
   "name": "explore-forge-rovo-confluence-remote",
   "version": "0.0.0",
   "private": true,
-  "description": "A Rovo agent for searching Partner Portal content using Confluence CQL",
+  "description": "A Rovo agent for searching remote Confluence content using Confluence CQL",
   "license": "Apache-2.0",
   "main": "index.ts",
   "scripts": {

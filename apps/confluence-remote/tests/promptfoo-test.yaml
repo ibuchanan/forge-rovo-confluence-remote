@@ -4,7 +4,7 @@
     # data/*.md is the Atlassian convention for synthetic data
     agent_context: file://test/data/page-1.md
     # ideally, tests should cover the conversation starters
-    user_prompt: Search the Partner Portal for pages about Rovo
+    user_prompt: Search the remote Confluence for pages about Rovo
   assert:
     - type: contains
       # See types of assertions: https://www.promptfoo.dev/docs/configuration/expected-outputs/

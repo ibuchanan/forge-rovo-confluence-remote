@@ -6,36 +6,36 @@ app:
 modules:
   rovo:agent:
     - key: forge-rovo-confluence-remote
-      name: Partner Portal Agent
-      description: An agent for working with the Partner Portal from an external site
+      name: Confluence Remote Agent
+      description: An agent for working with a remote Confluence site
       actions:
-        - search-partner-portal
+        - search-remote-confluence
       conversationStarters:
-        - Search the Partner Portal for pages about Rovo
+        - Search the remote Confluence site for pages about Rovo
       prompt: resource:agent-prompts;agent-instructions.md
   action:
-    - key: search-partner-portal
-      name: Search Partner Portal content
+    - key: search-remote-confluence
+      name: Search remote Confluence content
       description: |
-        Search the content of Partner Portal using CQL. Returns the page title, content, and metadata.
+        Search the content of the remote Confluence site using CQL. Returns the page title, content, and metadata.
       actionVerb: GET
-      function: searchPartnerPortal
+      function: searchRemoteConfluence
       inputs:
         searchText:
           title: Search Text
           description: |
-            The text string to search in Partner Portal.
+            The text string to search in the remote Confluence site.
           required: true
           type: string
   confluence:globalSettings:
-    - key: partner-portal-config
-      title: Partner Portal
+    - key: remote-confluence-config
+      title: Remote Confluence Connection
       render: native
       resource: config-ui
       resolver:
         function: configResolver
   function:
-    - key: searchPartnerPortal
+    - key: searchRemoteConfluence
       handler: index.confluenceCqlSearch
     - key: configResolver
       handler: config/resolver.configHandler
@@ -47,7 +47,6 @@ permissions:
     fetch:
       backend:
         - address: https://api.atlassian.com
-        - address: https://*.atlassian.net
 resources:
   - key: agent-prompts
     path: prompts

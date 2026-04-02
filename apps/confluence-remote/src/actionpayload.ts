@@ -4,7 +4,7 @@ Using ../scripts/actiontypes.ts
 Payload interfaces are kept in sync with Actions & Inputs defined in manifest.yml
 */
 import type { CommonEvent, EventContext } from "forge-ahead";
-export interface SearchPartnerPortalPayload extends CommonEvent {
+export interface SearchConfluenceRemotePayload extends CommonEvent {
   searchText: string;
   context: EventContext;
 }
