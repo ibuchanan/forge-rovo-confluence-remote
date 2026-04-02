@@ -21,6 +21,7 @@
     "forge:deploy": "turbo run forge:deploy --filter=explore-forge-rovo-confluence-remote",
     "forge:install": "turbo run forge:install --filter=explore-forge-rovo-confluence-remote",
     "forge:uninstall": "turbo run forge:uninstall --filter=explore-forge-rovo-confluence-remote",
+    "forge:upgrade": "turbo run forge:upgrade --filter=explore-forge-rovo-confluence-remote",
     "generate": "turbo run generate",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",

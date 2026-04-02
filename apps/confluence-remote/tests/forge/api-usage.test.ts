@@ -141,11 +141,18 @@ describe("API Usage Patterns", () => {
     const manifestScopes = new Set(getManifestScopes(manifest));
     const files = getAllTypeScriptFiles(srcPath);
 
+    // Detect direct @forge/kvs usage AND indirect usage via forge-ahead/config's
+    // createForgeKvsStore, which wraps @forge/kvs under the hood. Both require
+    // the storage:app scope to be declared in the manifest.
     const kvsImports = files.flatMap((file) => {
       const sourceFile = parseSourceFile(file);
-      const imports = findImports(sourceFile, "@forge/kvs");
+      const directImports = findImports(sourceFile, "@forge/kvs");
+      const indirectImports = findImports(
+        sourceFile,
+        "forge-ahead/config",
+      ).filter((entry) => entry.specifiers.includes("createForgeKvsStore"));
 
-      return imports.map((entry) => ({
+      return [...directImports, ...indirectImports].map((entry) => ({
         file,
         line: entry.line,
       }));
@@ -158,7 +165,7 @@ describe("API Usage Patterns", () => {
 
     expect(
       manifestScopes.has("storage:app"),
-      `The manifest must declare storage:app when @forge/kvs is used. Found @forge/kvs imports at:\n${kvsImports
+      `The manifest must declare storage:app when @forge/kvs is used (directly or via createForgeKvsStore from forge-ahead/config). Found KVS usage at:\n${kvsImports
         .map((entry) => `${entry.file}: line ${entry.line}`)
         .join("\n")}`,
     ).toBe(true);

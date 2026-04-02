@@ -110,13 +110,14 @@
       "persistent": false
     },
     "forge:install": {
-      "dependsOn": [
-        "^build"
-      ],
       "cache": false,
       "persistent": false
     },
     "forge:uninstall": {
+      "cache": false,
+      "persistent": false
+    },
+    "forge:upgrade": {
       "cache": false,
       "persistent": false
     },

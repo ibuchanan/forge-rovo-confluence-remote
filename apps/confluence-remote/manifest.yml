@@ -3,6 +3,7 @@ app:
     architecture: arm64
     memoryMB: 256
     name: nodejs24.x
+  id: ari:cloud:ecosystem::app/e704b98d-eff1-4034-81db-6f4aaf743ba3
 modules:
   rovo:agent:
     - key: forge-rovo-confluence-remote
@@ -43,12 +44,14 @@ permissions:
   scopes:
     - search:confluence
     - read:chat:rovo
+    - storage:app
   external:
     fetch:
       backend:
         - address: https://api.atlassian.com
+        - address: https://*.atlassian.net
 resources:
   - key: agent-prompts
     path: prompts
   - key: config-ui
-    path: src/frontend
+    path: src/frontend/index.tsx

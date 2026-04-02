@@ -11,6 +11,13 @@
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.mts",
+  "typesVersions": {
+    "*": {
+      "config": [
+        "./dist/config/index.d.mts"
+      ]
+    }
+  },
   "files": [
     "dist"
   ],

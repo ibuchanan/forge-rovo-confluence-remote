@@ -7,7 +7,7 @@
  * MUST only be imported from backend code (not frontend bundles).
  */
 
-import Resolver from "@forge/resolver";
+import Resolver, { type Request } from "@forge/resolver";
 import {
   createForgeKvsStore,
   getAllConfigValuesWithSource,
@@ -28,10 +28,13 @@ resolver.define("getConfiguration", async () => {
   return getAllConfigValuesWithSource(confluenceRemoteConfig, store);
 });
 
-resolver.define("setConfiguration", async (req) => {
-  const { values } = req.payload as { values: Record<string, string> };
-  await setConfigValues(confluenceRemoteConfig, values, store);
-  return getAllConfigValuesWithSource(confluenceRemoteConfig, store);
-});
+resolver.define(
+  "setConfiguration",
+  async (req: Request<{ values: Record<string, string> }>) => {
+    const { values } = req.payload;
+    await setConfigValues(confluenceRemoteConfig, values, store);
+    return getAllConfigValuesWithSource(confluenceRemoteConfig, store);
+  },
+);
 
 export const configHandler = resolver.getDefinitions();
