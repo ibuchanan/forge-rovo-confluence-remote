@@ -1,6 +1,6 @@
 {
   "name": "explore-forge-rovo-confluence-remote",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "A Rovo agent for searching remote Confluence content using Confluence CQL",
   "license": "Apache-2.0",
