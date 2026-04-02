@@ -272,3 +272,6 @@ package-lock.json
 
 ## Need some storage for a better dev loop
 database/
+
+## Testing todo.txt for queueing up agent work
+todo.txt

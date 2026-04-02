@@ -5,7 +5,7 @@ app:
     name: nodejs24.x
 modules:
   rovo:agent:
-    - key: forge-rovo-partner-portal
+    - key: forge-rovo-confluence-remote
       name: Partner Portal Agent
       description: An agent for working with the Partner Portal from an external site
       actions:
