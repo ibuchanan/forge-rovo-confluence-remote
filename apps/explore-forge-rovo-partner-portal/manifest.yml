@@ -3,7 +3,6 @@ app:
     architecture: arm64
     memoryMB: 256
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/0ee09c06-5b95-4d5b-9438-36bf206284ae
 modules:
   rovo:agent:
     - key: forge-rovo-partner-portal
